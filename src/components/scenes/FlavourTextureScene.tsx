@@ -11,58 +11,60 @@ import Particles from "./Particles";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Flavor Themes matching the 15 authentic signature La Crispo products
+// Flavor Themes matching the authentic signature La Crispo products
 const flavourThemes = [
   { slug: "andhra-murukku", name: "Andhra Murukku", bg: "#140e04", glow: "rgba(234, 179, 8, 0.35)", spotlightGlow: "rgba(234, 179, 8, 0.55)", accent: "#EAB308" },
   { slug: "banana-chips", name: "Banana Chips", bg: "#161303", glow: "rgba(250, 204, 21, 0.38)", spotlightGlow: "rgba(250, 204, 21, 0.60)", accent: "#FACC15" },
   { slug: "dal-mixture", name: "Dal Mixture", bg: "#140f03", glow: "rgba(202, 138, 4, 0.35)", spotlightGlow: "rgba(202, 138, 4, 0.55)", accent: "#CA8A04" },
-  { slug: "garlic-murukku", name: "Garlic Murukku", bg: "#03121b", glow: "rgba(56, 189, 248, 0.35)", spotlightGlow: "rgba(56, 189, 248, 0.55)", accent: "#38BDF8" },
-  { slug: "jackfruit-chips", name: "Jackfruit Chips", bg: "#170c03", glow: "rgba(249, 115, 22, 0.35)", spotlightGlow: "rgba(249, 115, 22, 0.55)", accent: "#FB923C" },
-  { slug: "kara-seva", name: "Kara Seva", bg: "#140d04", glow: "rgba(217, 119, 6, 0.35)", spotlightGlow: "rgba(217, 119, 6, 0.55)", accent: "#D97706" },
-  { slug: "kerala-mixture", name: "Kerala Mixture", bg: "#180505", glow: "rgba(239, 68, 68, 0.38)", spotlightGlow: "rgba(239, 68, 68, 0.58)", accent: "#EF4444" },
-  { slug: "masala-murukku", name: "Masala Murukku", bg: "#18040a", glow: "rgba(244, 63, 94, 0.36)", spotlightGlow: "rgba(244, 63, 94, 0.55)", accent: "#F43F5E" },
-  { slug: "palak-murukku", name: "Palak Murukku", bg: "#03170a", glow: "rgba(34, 197, 94, 0.35)", spotlightGlow: "rgba(34, 197, 94, 0.55)", accent: "#22C55E" },
-  { slug: "peanut-masala", name: "Peanut Masala", bg: "#170505", glow: "rgba(239, 68, 68, 0.38)", spotlightGlow: "rgba(239, 68, 68, 0.58)", accent: "#EF4444" },
-  { slug: "peanut-roast", name: "Peanut Roast", bg: "#04121a", glow: "rgba(56, 189, 248, 0.35)", spotlightGlow: "rgba(56, 189, 248, 0.55)", accent: "#38BDF8" },
-  { slug: "ring-murukku", name: "Ring Murukku", bg: "#151203", glow: "rgba(234, 179, 8, 0.35)", spotlightGlow: "rgba(234, 179, 8, 0.55)", accent: "#EAB308" },
-  { slug: "sesame-ball", name: "Sesame Ball", bg: "#0f061c", glow: "rgba(167, 139, 250, 0.35)", spotlightGlow: "rgba(167, 139, 250, 0.55)", accent: "#A78BFA" },
-  { slug: "tapioca-chips", name: "Tapioca Chips", bg: "#03121b", glow: "rgba(56, 189, 248, 0.35)", spotlightGlow: "rgba(56, 189, 248, 0.55)", accent: "#38BDF8" },
-  { slug: "tomato-murukku", name: "Tomato Murukku", bg: "#18040a", glow: "rgba(244, 63, 94, 0.36)", spotlightGlow: "rgba(244, 63, 94, 0.55)", accent: "#F43F5E" },
+  { slug: "view-all-products", name: "View All Products", bg: "#0f0c08", glow: "rgba(229, 168, 85, 0.40)", spotlightGlow: "rgba(229, 168, 85, 0.65)", accent: "#E5A855" },
 ];
 
 const flavourThemesLight = [
   { slug: "andhra-murukku", name: "Andhra Murukku", bg: "#FAF6EF", glow: "rgba(217, 160, 24, 0.12)", spotlightGlow: "rgba(229, 168, 85, 0.22)", accent: "#AC6F1E" },
   { slug: "banana-chips", name: "Banana Chips", bg: "#FAF7EE", glow: "rgba(225, 175, 20, 0.14)", spotlightGlow: "rgba(229, 175, 45, 0.24)", accent: "#AC6F1E" },
   { slug: "dal-mixture", name: "Dal Mixture", bg: "#FAF6F0", glow: "rgba(202, 138, 4, 0.12)", spotlightGlow: "rgba(229, 168, 85, 0.20)", accent: "#AC6F1E" },
-  { slug: "garlic-murukku", name: "Garlic Murukku", bg: "#F6F8FA", glow: "rgba(56, 189, 248, 0.12)", spotlightGlow: "rgba(56, 189, 248, 0.18)", accent: "#0284C7" },
-  { slug: "jackfruit-chips", name: "Jackfruit Chips", bg: "#FAF5EE", glow: "rgba(234, 115, 22, 0.12)", spotlightGlow: "rgba(249, 115, 22, 0.20)", accent: "#C46227" },
-  { slug: "kara-seva", name: "Kara Seva", bg: "#FAF5EE", glow: "rgba(217, 119, 6, 0.12)", spotlightGlow: "rgba(217, 119, 6, 0.20)", accent: "#C46227" },
-  { slug: "kerala-mixture", name: "Kerala Mixture", bg: "#FAF3F2", glow: "rgba(225, 68, 68, 0.12)", spotlightGlow: "rgba(229, 90, 75, 0.20)", accent: "#C46227" },
-  { slug: "masala-murukku", name: "Masala Murukku", bg: "#FAF2F4", glow: "rgba(225, 63, 94, 0.12)", spotlightGlow: "rgba(244, 85, 115, 0.20)", accent: "#C46227" },
-  { slug: "palak-murukku", name: "Palak Murukku", bg: "#F4F8F4", glow: "rgba(34, 197, 94, 0.12)", spotlightGlow: "rgba(34, 197, 94, 0.18)", accent: "#16A34A" },
-  { slug: "peanut-masala", name: "Peanut Masala", bg: "#FAF3F2", glow: "rgba(225, 68, 68, 0.12)", spotlightGlow: "rgba(229, 90, 75, 0.20)", accent: "#C46227" },
-  { slug: "peanut-roast", name: "Peanut Roast", bg: "#F6F8FA", glow: "rgba(56, 189, 248, 0.12)", spotlightGlow: "rgba(56, 189, 248, 0.18)", accent: "#0284C7" },
-  { slug: "ring-murukku", name: "Ring Murukku", bg: "#FAF6EF", glow: "rgba(217, 160, 24, 0.12)", spotlightGlow: "rgba(229, 168, 85, 0.22)", accent: "#AC6F1E" },
-  { slug: "sesame-ball", name: "Sesame Ball", bg: "#F8F5FB", glow: "rgba(167, 139, 250, 0.12)", spotlightGlow: "rgba(167, 139, 250, 0.20)", accent: "#8B5CF6" },
-  { slug: "tapioca-chips", name: "Tapioca Chips", bg: "#F6F8FA", glow: "rgba(56, 189, 248, 0.12)", spotlightGlow: "rgba(56, 189, 248, 0.18)", accent: "#0284C7" },
-  { slug: "tomato-murukku", name: "Tomato Murukku", bg: "#FAF2F4", glow: "rgba(225, 63, 94, 0.12)", spotlightGlow: "rgba(244, 85, 115, 0.20)", accent: "#C46227" },
+  { slug: "view-all-products", name: "View All Products", bg: "#FAF5ED", glow: "rgba(229, 168, 85, 0.18)", spotlightGlow: "rgba(229, 168, 85, 0.28)", accent: "#AC6F1E" },
 ];
 
-const anatomyProducts = products.map((p, idx) => ({
+export interface AnatomySlideItem {
+  isViewAll: boolean;
+  slug: string;
+  name: string;
+  description: string;
+  image?: string;
+  ingredients?: string[];
+  nutrition?: {
+    calories: number;
+    fat: string;
+    carbs: string;
+    protein: string;
+  };
+  theme: (typeof flavourThemes)[0];
+  themeLight: (typeof flavourThemesLight)[0];
+}
+
+const featuredProducts = products.slice(0, 3).map((p, idx) => ({
+  isViewAll: false,
   slug: p.slug,
   name: p.name,
   description: p.description,
   image: p.image,
   ingredients: p.ingredients,
-  nutrition: {
-    calories: p.nutrition.calories,
-    fat: p.nutrition.fat,
-    carbs: p.nutrition.carbs,
-    protein: p.nutrition.protein,
-  },
+  nutrition: p.nutrition,
   theme: flavourThemes[idx] || flavourThemes[0],
   themeLight: flavourThemesLight[idx] || flavourThemesLight[0],
 }));
+
+const viewAllSlide: AnatomySlideItem = {
+  isViewAll: true,
+  slug: "view-all-products",
+  name: "View All Products",
+  description: "Explore our complete collection of 15 authentic artisan snacks and savouries, slow-crafted with tradition.",
+  theme: flavourThemes[3],
+  themeLight: flavourThemesLight[3],
+};
+
+const anatomyProducts: AnatomySlideItem[] = [...featuredProducts, viewAllSlide];
 
 export default function FlavourTextureScene() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -74,9 +76,7 @@ export default function FlavourTextureScene() {
   const leftContentRef = useRef<HTMLDivElement>(null);
   const infoCardRef = useRef<HTMLDivElement>(null);
 
-  // Default active product index (Tapioca Sticks / Tapioca Chips is at index 13)
-  const defaultTapiocaIndex = anatomyProducts.findIndex((p) => p.slug === "tapioca-chips");
-  const [activeFlavourIndex, setActiveFlavourIndex] = useState(defaultTapiocaIndex >= 0 ? defaultTapiocaIndex : 0);
+  const [activeFlavourIndex, setActiveFlavourIndex] = useState(0);
 
   const [isMobile, setIsMobile] = useState(() => {
     if (typeof window !== "undefined") {
@@ -124,7 +124,7 @@ export default function FlavourTextureScene() {
     if (!container) return;
 
     const ctx = gsap.context(() => {
-      const N = anatomyProducts.length; // 15 authentic packets
+      const N = anatomyProducts.length; // 3 signature products + 1 View All card = 4
 
       const renderSlideLayout = (progress: number) => {
         const currentStep = progress * (N - 1);
@@ -225,11 +225,11 @@ export default function FlavourTextureScene() {
       // Initial render pass
       renderSlideLayout(0);
 
-      // ScrollTrigger locking scroll to smooth slide interaction
+      // ScrollTrigger locking scroll to smooth slide interaction across 4 slides
       ScrollTrigger.create({
         trigger: container,
         start: "top top",
-        end: `+=${N * 90}%`,
+        end: isMobile ? "+=180%" : "+=220%",
         pin: true,
         scrub: 0.9,
         anticipatePin: 1,
@@ -298,7 +298,7 @@ export default function FlavourTextureScene() {
       <div className="absolute top-10 sm:top-14 lg:top-16 left-0 right-0 z-30 flex flex-col items-center text-center px-6 pointer-events-none">
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--surface-glass-solid)] backdrop-blur-md border border-[var(--border)] text-[10px] sm:text-xs font-mono font-bold uppercase tracking-[0.25em] text-[var(--accent-gold)] shadow-[var(--shadow-sm)] mb-4">
           <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-gold)]" />
-          <span>15 FLAVOURS</span>
+          <span>SIGNATURE SELECTION</span>
         </div>
         <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif italic tracking-tight leading-tight mb-3 bg-gradient-to-r from-[var(--text-primary)] via-[#E5A855] to-[#C96F32] bg-clip-text text-transparent">
           Anatomy of the Crunch
@@ -322,7 +322,7 @@ export default function FlavourTextureScene() {
             
             <div className="relative z-10 flex flex-col gap-3">
               <span className="text-[10px] uppercase font-mono tracking-[0.2em] text-[var(--text-primary)] opacity-60 font-bold">
-                Signature Product
+                {activeProduct.isViewAll ? "Curated Collection" : "Signature Product"}
               </span>
               <h3 className="text-3xl lg:text-4xl font-serif italic text-[var(--text-primary)] font-bold tracking-tight leading-tight">
                 {activeProduct.name}
@@ -331,6 +331,15 @@ export default function FlavourTextureScene() {
               <p className="text-[13px] lg:text-sm text-[var(--text-primary)] opacity-80 leading-relaxed font-light">
                 {activeProduct.description}
               </p>
+              {activeProduct.isViewAll && (
+                <Link
+                  href="/products"
+                  className="mt-2 inline-flex items-center gap-2 text-xs font-mono uppercase tracking-[0.2em] text-[var(--accent-gold)] font-bold hover:underline"
+                >
+                  <span>Browse Full Range</span>
+                  <span>→</span>
+                </Link>
+              )}
             </div>
           </div>
         </div>
@@ -351,16 +360,48 @@ export default function FlavourTextureScene() {
                 className="absolute inset-0 flex items-center justify-center pointer-events-none will-change-transform transition-opacity duration-300"
                 style={{ transformStyle: "preserve-3d" }}
               >
-                <Link href={`/products/${prod.slug}`} className="relative w-full h-full flex items-center justify-center pointer-events-auto cursor-pointer group">
-                  <Image
-                    src={prod.image}
-                    alt={prod.name}
-                    fill
-                    className="object-contain drop-shadow-[0_24px_40px_rgba(0,0,0,0.4)] group-hover:drop-shadow-[0_0_30px_rgba(255,255,255,0.3)] group-hover:brightness-110 transition-all duration-300"
-                    sizes="(max-width: 768px) 260px, (max-width: 1200px) 380px, 440px"
-                    priority={idx < 4}
-                  />
-                </Link>
+                {prod.isViewAll ? (
+                  <Link
+                    href="/products"
+                    className="relative w-[210px] sm:w-[250px] md:w-[290px] h-[300px] sm:h-[360px] md:h-[410px] p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-black/60 via-black/40 to-black/80 [data-theme='light']_:from-white/90 [data-theme='light']_:to-white/60 backdrop-blur-2xl border border-[var(--accent-gold)]/40 hover:border-[var(--accent-gold)] shadow-[0_24px_50px_rgba(0,0,0,0.6)] [data-theme='light']_:shadow-[0_20px_40px_rgba(0,0,0,0.12)] flex flex-col items-center justify-between text-center group cursor-pointer pointer-events-auto transition-all duration-300 hover:scale-[1.03]"
+                  >
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--accent-gold)]/15 border border-[var(--accent-gold)]/30 text-[10px] font-mono uppercase tracking-[0.2em] text-[var(--accent-gold)] font-bold">
+                      <span>15 FLAVOURS</span>
+                    </div>
+
+                    <div className="flex flex-col items-center gap-2 my-auto">
+                      <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-[var(--accent-gold)]/10 border border-[var(--accent-gold)]/30 flex items-center justify-center text-[var(--accent-gold)] group-hover:scale-110 group-hover:bg-[var(--accent-gold)]/20 transition-all duration-300">
+                        <svg className="w-7 h-7 sm:w-8 sm:h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                        </svg>
+                      </div>
+                      <span className="text-xl sm:text-2xl font-serif italic font-bold text-[var(--text-primary)]">
+                        View All Products
+                      </span>
+                      <span className="text-xs text-[var(--text-secondary)] font-normal max-w-[200px]">
+                        Discover our 15 authentic artisan snacks
+                      </span>
+                    </div>
+
+                    <div className="w-full py-2.5 px-4 rounded-xl bg-[var(--accent-gold)] text-black font-mono font-bold text-xs uppercase tracking-[0.2em] flex items-center justify-center gap-2 group-hover:bg-[#f0ba72] transition-colors shadow-lg">
+                      <span>EXPLORE ALL</span>
+                      <span className="group-hover:translate-x-1 transition-transform">→</span>
+                    </div>
+                  </Link>
+                ) : (
+                  <Link href={`/products/${prod.slug}`} className="relative w-full h-full flex items-center justify-center pointer-events-auto cursor-pointer group">
+                    {prod.image && (
+                      <Image
+                        src={prod.image}
+                        alt={prod.name}
+                        fill
+                        className="object-contain drop-shadow-[0_24px_40px_rgba(0,0,0,0.4)] group-hover:drop-shadow-[0_0_30px_rgba(255,255,255,0.3)] group-hover:brightness-110 transition-all duration-300"
+                        sizes="(max-width: 768px) 260px, (max-width: 1200px) 380px, 440px"
+                        priority={idx < 3}
+                      />
+                    )}
+                  </Link>
+                )}
               </div>
             ))}
           </div>
@@ -379,7 +420,7 @@ export default function FlavourTextureScene() {
               {/* Top Navigation Row */}
               <div className="flex items-center justify-between pb-4 border-b border-white/10 [data-theme='light']_:border-black/5">
                 <span className="text-[10px] uppercase font-mono tracking-[0.25em] text-[var(--text-primary)] opacity-60 font-bold">
-                  <span className="text-[var(--text-primary)] opacity-100">{String(activeFlavourIndex + 1).padStart(2, "0")}</span> / 15
+                  <span className="text-[var(--text-primary)] opacity-100">{String(activeFlavourIndex + 1).padStart(2, "0")}</span> / 04
                 </span>
                 <div className="flex items-center gap-2">
                   <button
@@ -401,40 +442,54 @@ export default function FlavourTextureScene() {
                 </div>
               </div>
 
-              {/* Product Ingredients Section */}
+              {/* Product Ingredients / Highlights Section */}
               <div>
                 <span className="text-[9px] uppercase font-mono tracking-[0.2em] text-[var(--text-primary)] opacity-60 font-bold block mb-2">
-                  Ingredients
+                  {activeProduct.isViewAll ? "Range Highlights" : "Ingredients"}
                 </span>
                 <p className="text-xs lg:text-[13px] text-[var(--text-primary)] opacity-80 font-light leading-relaxed">
-                  {activeProduct.ingredients.join(", ")}
+                  {activeProduct.isViewAll
+                    ? "15 Signature Recipes · Pure Coconut & Rice Bran Oils · Authentic Spice Blends"
+                    : activeProduct.ingredients?.join(", ")}
                 </p>
               </div>
 
-              {/* Nutrition Information Grid */}
+              {/* Nutrition / Summary Information Grid */}
               <div className="pt-1">
                 <span className="text-[9px] uppercase font-mono tracking-[0.2em] text-[var(--text-primary)] opacity-60 font-bold block mb-3">
-                  Nutrition (Per Serving)
+                  {activeProduct.isViewAll ? "Catalogue Overview" : "Nutrition (Per Serving)"}
                 </span>
                 <div className="grid grid-cols-4 gap-2 text-center">
-                  {[
-                    { label: "Kcal", value: activeProduct.nutrition.calories },
-                    { label: "Fat", value: activeProduct.nutrition.fat },
-                    { label: "Carbs", value: activeProduct.nutrition.carbs },
-                    { label: "Prot", value: activeProduct.nutrition.protein },
-                  ].map((nut) => (
-                    <div key={nut.label} className="py-2.5 px-1 rounded-xl bg-white/5 [data-theme='light']_:bg-black/5 border border-white/10 [data-theme='light']_:border-black/5 flex flex-col items-center justify-center hover:bg-white/10 [data-theme='light']_:hover:bg-black/10 transition-colors">
-                      <span className="block text-[13px] font-bold text-[var(--text-primary)] font-mono">{nut.value}</span>
-                      <span className="block text-[8px] uppercase font-mono text-[var(--text-primary)] opacity-50 mt-1">{nut.label}</span>
-                    </div>
-                  ))}
+                  {activeProduct.isViewAll
+                    ? [
+                        { label: "Items", value: "15" },
+                        { label: "Types", value: "4" },
+                        { label: "Pure", value: "100%" },
+                        { label: "Craft", value: "Artisan" },
+                      ].map((nut) => (
+                        <div key={nut.label} className="py-2.5 px-1 rounded-xl bg-white/5 [data-theme='light']_:bg-black/5 border border-white/10 [data-theme='light']_:border-black/5 flex flex-col items-center justify-center hover:bg-white/10 [data-theme='light']_:hover:bg-black/10 transition-colors">
+                          <span className="block text-[13px] font-bold text-[var(--text-primary)] font-mono">{nut.value}</span>
+                          <span className="block text-[8px] uppercase font-mono text-[var(--text-primary)] opacity-50 mt-1">{nut.label}</span>
+                        </div>
+                      ))
+                    : [
+                        { label: "Kcal", value: activeProduct.nutrition?.calories },
+                        { label: "Fat", value: activeProduct.nutrition?.fat },
+                        { label: "Carbs", value: activeProduct.nutrition?.carbs },
+                        { label: "Prot", value: activeProduct.nutrition?.protein },
+                      ].map((nut) => (
+                        <div key={nut.label} className="py-2.5 px-1 rounded-xl bg-white/5 [data-theme='light']_:bg-black/5 border border-white/10 [data-theme='light']_:border-black/5 flex flex-col items-center justify-center hover:bg-white/10 [data-theme='light']_:hover:bg-black/10 transition-colors">
+                          <span className="block text-[13px] font-bold text-[var(--text-primary)] font-mono">{nut.value}</span>
+                          <span className="block text-[8px] uppercase font-mono text-[var(--text-primary)] opacity-50 mt-1">{nut.label}</span>
+                        </div>
+                      ))}
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        {/* MOBILE FALLBACK INFO STACK (Visible only on small screens below sliding track) */}
+        {/* MOBILE FALLBACK INFO STACK */}
         <div className="md:hidden absolute bottom-24 left-6 right-6 flex flex-col gap-3 items-center text-center z-30 pointer-events-none">
            <h3 className="text-2xl font-serif italic text-[var(--text-primary)] font-bold tracking-tight">
               {activeProduct.name}

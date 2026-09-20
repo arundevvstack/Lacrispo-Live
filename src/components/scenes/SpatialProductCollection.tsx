@@ -6,33 +6,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { products, Product } from "@/data/products";
 
-const getChipsForProduct = (slug: string) => {
-  if (slug === "banana-chips") {
-    return [
-      { img: "/images/chips/banana_slice.png", top: "4%", left: "50%", rot: 15, size: "w-14 h-14 sm:w-18 sm:h-18" },
-      { img: "/images/chips/golden_crisp.png", top: "34%", left: "94%", rot: -25, size: "w-12 h-12 sm:w-16 sm:h-16" },
-      { img: "/images/chips/banana_slice.png", top: "86%", left: "76%", rot: 40, size: "w-14 h-14 sm:w-18 sm:h-18" },
-      { img: "/images/chips/golden_crisp.png", top: "86%", left: "24%", rot: -45, size: "w-13 h-13 sm:w-17 sm:h-17" },
-      { img: "/images/chips/banana_slice.png", top: "34%", left: "6%", rot: 30, size: "w-14 h-14 sm:w-18 sm:h-18" },
-    ];
-  }
-  if (slug === "andhra-murukku") {
-    return [
-      { img: "/images/chips/murukku_crisp.png", top: "4%", left: "50%", rot: 15, size: "w-14 h-14 sm:w-18 sm:h-18" },
-      { img: "/images/chips/golden_crisp.png", top: "34%", left: "94%", rot: -25, size: "w-13 h-13 sm:w-17 sm:h-17" },
-      { img: "/images/chips/murukku_crisp.png", top: "86%", left: "76%", rot: 40, size: "w-14 h-14 sm:w-18 sm:h-18" },
-      { img: "/images/chips/golden_crisp.png", top: "86%", left: "24%", rot: -45, size: "w-13 h-13 sm:w-17 sm:h-17" },
-      { img: "/images/chips/murukku_crisp.png", top: "34%", left: "6%", rot: 30, size: "w-14 h-14 sm:w-18 sm:h-18" },
-    ];
-  }
-  return [
-    { img: "/images/chips/golden_crisp.png", top: "4%", left: "50%", rot: 15, size: "w-14 h-14 sm:w-18 sm:h-18" },
-    { img: "/images/chips/banana_slice.png", top: "34%", left: "94%", rot: -25, size: "w-13 h-13 sm:w-17 sm:h-17" },
-    { img: "/images/chips/murukku_crisp.png", top: "86%", left: "76%", rot: 40, size: "w-14 h-14 sm:w-18 sm:h-18" },
-    { img: "/images/chips/golden_crisp.png", top: "86%", left: "24%", rot: -45, size: "w-13 h-13 sm:w-17 sm:h-17" },
-    { img: "/images/chips/banana_slice.png", top: "34%", left: "6%", rot: 30, size: "w-13 h-13 sm:w-17 sm:h-17" },
-  ];
-};
+
 
 export default function SpatialProductCollection() {
   const [mouseTilt, setMouseTilt] = useState<{ [key: string]: { x: number; y: number } }>({});
@@ -128,33 +102,7 @@ export default function SpatialProductCollection() {
                     }}
                   />
 
-                  {/* Circulating Orbit of Artisan Chips */}
-                  <motion.div
-                    animate={{ rotate: 360 }}
-                    transition={{ duration: 28 + index * 4, repeat: Infinity, ease: "linear" }}
-                    className="absolute inset-0 rounded-full pointer-events-none z-20"
-                  >
-                    {getChipsForProduct(product.slug).map((chip, idx) => (
-                      <div
-                        key={idx}
-                        className={`absolute ${chip.size} -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_12px_24px_rgba(0,0,0,0.45)]`}
-                        style={{ top: chip.top, left: chip.left }}
-                      >
-                        <div
-                          className="relative w-full h-full"
-                          style={{ transform: `rotate(${chip.rot}deg)` }}
-                        >
-                          <Image
-                            src={chip.img}
-                            alt="Circulating Crisp"
-                            fill
-                            className="object-contain"
-                            sizes="80px"
-                          />
-                        </div>
-                      </div>
-                    ))}
-                  </motion.div>
+
 
                   {/* 3D Floating Packet with Smooth Float and Refined Tilt */}
                   <div 

@@ -97,7 +97,7 @@ export default function ProductWorldScene({
         scrollTrigger: {
           trigger: containerRef.current,
           start: "top top",
-          end: isMobile ? "+=150%" : "+=520%",
+          end: isMobile ? "+=135%" : "+=160%",
           scrub: 1,
           pin: true,
           anticipatePin: 1,

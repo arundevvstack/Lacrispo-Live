@@ -165,39 +165,7 @@ export default function ProductsClient() {
           {/* Ambient Studio Spotlight Glow */}
           <div className="absolute inset-2 rounded-full bg-gradient-to-tr from-[#EAD0A1]/20 via-[#C96F32]/15 to-transparent blur-3xl pointer-events-none" />
           
-          {/* Circulating Orbit of Artisan Chips */}
-          <motion.div
-            animate={{ rotate: 360 }}
-            transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-            className="absolute inset-0 rounded-full pointer-events-none z-20"
-          >
-            {[
-              { img: "/images/chips/golden_crisp.png", top: "4%", left: "50%", rot: 15, size: "w-16 h-16 sm:w-20 sm:h-20" },
-              { img: "/images/chips/banana_slice.png", top: "34%", left: "94%", rot: -25, size: "w-14 h-14 sm:w-18 sm:h-18" },
-              { img: "/images/chips/murukku_crisp.png", top: "86%", left: "76%", rot: 40, size: "w-16 h-16 sm:w-20 sm:h-20" },
-              { img: "/images/chips/golden_crisp.png", top: "86%", left: "24%", rot: -45, size: "w-15 h-15 sm:w-19 sm:h-19" },
-              { img: "/images/chips/banana_slice.png", top: "34%", left: "6%", rot: 30, size: "w-14 h-14 sm:w-18 sm:h-18" },
-            ].map((chip, idx) => (
-              <div
-                key={idx}
-                className={`absolute ${chip.size} -translate-x-1/2 -translate-y-1/2 drop-shadow-[0_12px_24px_rgba(0,0,0,0.35)]`}
-                style={{ top: chip.top, left: chip.left }}
-              >
-                <div
-                  className="relative w-full h-full"
-                  style={{ transform: `rotate(${chip.rot}deg)` }}
-                >
-                  <Image
-                    src={chip.img}
-                    alt="Circulating Crisp"
-                    fill
-                    className="object-contain"
-                    sizes="80px"
-                  />
-                </div>
-              </div>
-            ))}
-          </motion.div>
+
 
           {/* Main Hero Snack Floating */}
           <div className="relative w-[85%] h-[85%] flex items-center justify-center">
