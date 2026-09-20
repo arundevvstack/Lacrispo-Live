@@ -62,7 +62,9 @@ export default function BlogSection() {
   }, []);
 
   return (
-    <section id="blog" ref={sectionRef} className="py-32 px-6 bg-[var(--background)] text-[var(--text-primary)] min-h-screen flex flex-col justify-center border-t border-[var(--border)]">
+    <section id="latest-news" ref={sectionRef} className="py-32 px-6 bg-[var(--background)] text-[var(--text-primary)] min-h-screen flex flex-col justify-center border-t border-[var(--border)] relative">
+      <div id="blog" className="absolute -top-24 left-0 pointer-events-none" />
+      <div id="news" className="absolute -top-24 left-0 pointer-events-none" />
       <div className="max-w-7xl mx-auto w-full">
         
         <div className="flex items-end justify-between mb-16">

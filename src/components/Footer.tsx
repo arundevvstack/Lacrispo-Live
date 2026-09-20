@@ -138,7 +138,7 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#blog" className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">
+                  <Link href="/#latest-news" className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">
                     Blog
                   </Link>
                 </li>

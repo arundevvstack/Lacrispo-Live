@@ -67,7 +67,41 @@ export default function SmoothScroll({
     // Initial trigger refresh once layout is established
     ScrollTrigger.refresh();
 
+    // Handle hash anchor clicks smoothly with Lenis
+    const handleAnchorClick = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement).closest("a");
+      if (!target) return;
+      const href = target.getAttribute("href");
+      if (!href) return;
+
+      if (href.startsWith("/#") || href.startsWith("#")) {
+        const hash = href.startsWith("/#") ? href.substring(1) : href;
+        const isHomePage = window.location.pathname === "/" || window.location.pathname === "";
+        if (isHomePage) {
+          const element = document.querySelector(hash);
+          if (element) {
+            e.preventDefault();
+            lenis.scrollTo(element as HTMLElement, { offset: -40, duration: 1.2 });
+            window.history.pushState(null, "", hash);
+          }
+        }
+      }
+    };
+
+    document.addEventListener("click", handleAnchorClick);
+
+    // If loaded with a hash in URL
+    if (window.location.hash) {
+      setTimeout(() => {
+        const el = document.querySelector(window.location.hash);
+        if (el) {
+          lenis.scrollTo(el as HTMLElement, { offset: -40, duration: 1.2 });
+        }
+      }, 500);
+    }
+
     return () => {
+      document.removeEventListener("click", handleAnchorClick);
       gsap.ticker.remove(raf);
       lenis.destroy();
       lenisRef.current = null;
