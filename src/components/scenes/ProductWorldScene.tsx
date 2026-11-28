@@ -34,6 +34,98 @@ export default function ProductWorldScene({
   const craftBadgeRef = useRef<HTMLDivElement>(null);
   const scrollCueRef = useRef<HTMLDivElement>(null);
 
+  // Synchronized Banner Animation Sound State & Audio Context
+  const audioContextRef = useRef<AudioContext | null>(null);
+  const [isSoundEnabled, setIsSoundEnabled] = useState(false);
+  const isSoundEnabledRef = useRef(false);
+  const lastSoundTimeRef = useRef(0);
+  const lastProgressRef = useRef(0);
+
+  const initAudio = () => {
+    if (!audioContextRef.current && typeof window !== "undefined") {
+      const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      if (AudioCtx) {
+        audioContextRef.current = new AudioCtx();
+      }
+    }
+    if (audioContextRef.current && audioContextRef.current.state === "suspended") {
+      audioContextRef.current.resume();
+    }
+  };
+
+  const playCrunchSound = (intensity = 0.5) => {
+    const ctx = audioContextRef.current;
+    if (!ctx || ctx.state !== "running") return;
+
+    try {
+      const now = ctx.currentTime;
+      // Synthesize authentic crisp snap using micro-burst filtered noise
+      const bufferSize = Math.floor(ctx.sampleRate * 0.045);
+      const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        output[i] = Math.random() * 2 - 1;
+      }
+
+      const whiteNoise = ctx.createBufferSource();
+      whiteNoise.buffer = noiseBuffer;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(3200 + Math.random() * 600, now);
+      filter.Q.setValueAtTime(3.5, now);
+
+      const gain = ctx.createGain();
+      const volume = Math.min(0.2, 0.05 + intensity * 0.12);
+      gain.gain.setValueAtTime(volume, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+
+      whiteNoise.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+
+      whiteNoise.start(now);
+      whiteNoise.stop(now + 0.045);
+
+      // Warm acoustic kettle resonance tone
+      const osc = ctx.createOscillator();
+      const oscGain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(260 + Math.random() * 40, now);
+      osc.frequency.exponentialRampToValueAtTime(140, now + 0.035);
+      oscGain.gain.setValueAtTime(volume * 0.35, now);
+      oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+
+      osc.connect(oscGain);
+      oscGain.connect(ctx.destination);
+
+      osc.start(now);
+      osc.stop(now + 0.035);
+    } catch {
+      // Audio playback failsafe
+    }
+  };
+
+  const toggleSound = () => {
+    if (!isSoundEnabled) {
+      initAudio();
+      setIsSoundEnabled(true);
+      isSoundEnabledRef.current = true;
+      setTimeout(() => playCrunchSound(0.6), 50);
+    } else {
+      setIsSoundEnabled(false);
+      isSoundEnabledRef.current = false;
+    }
+  };
+
+  useEffect(() => {
+    return () => {
+      if (audioContextRef.current) {
+        audioContextRef.current.close().catch(() => {});
+      }
+    };
+  }, []);
+
   const [isReducedMotion, setIsReducedMotion] = useState(() => {
     if (typeof window !== "undefined") {
       return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -107,6 +199,17 @@ export default function ProductWorldScene({
               // Even, natural frame progression across the entire scroll length
               const frameProgress = Math.min(1, Math.max(0, Math.pow(p, 0.94)));
               canvasRef.current.setProgress(frameProgress);
+
+              // Synchronized Banner Animation Sound Effects
+              if (isSoundEnabledRef.current && audioContextRef.current) {
+                const now = performance.now();
+                const delta = Math.abs(p - lastProgressRef.current);
+                if (delta > 0.012 && now - lastSoundTimeRef.current > 50) {
+                  lastSoundTimeRef.current = now;
+                  lastProgressRef.current = p;
+                  playCrunchSound(Math.min(1, delta * 25));
+                }
+              }
             }
           },
         },
@@ -245,11 +348,33 @@ export default function ProductWorldScene({
         ref={brandingGroupRef}
         className="absolute inset-0 z-10 flex flex-col justify-between px-6 sm:px-10 py-6 sm:py-10 pointer-events-none text-[var(--text-primary)]"
       >
-        {/* Top Indicator Row */}
-        <div className="flex items-start justify-between w-full pt-20 sm:pt-16">
+        {/* Top Indicator Row with Accessible Sound Toggle */}
+        <div className="flex items-start justify-between w-full pt-24 sm:pt-20">
           <div />
 
-          <div />
+          <div className="pointer-events-auto z-20">
+            <button
+              type="button"
+              onClick={toggleSound}
+              aria-label={isSoundEnabled ? "Mute banner animation sound effects" : "Enable banner animation sound effects"}
+              aria-pressed={isSoundEnabled}
+              className="flex items-center gap-2.5 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-[var(--surface-secondary)]/90 hover:bg-[var(--surface-secondary)] border border-[var(--border)] text-[var(--text-primary)] shadow-lg backdrop-blur-md transition-all duration-300 hover:border-[var(--accent-gold)] hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-gold)] cursor-pointer text-[10px] sm:text-xs font-mono font-bold tracking-widest uppercase group"
+            >
+              <div className="relative w-4 h-4 flex items-center justify-center text-[var(--accent-gold)]">
+                {isSoundEnabled ? (
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M11 5L6 9H2v6h4l5 4V5z" />
+                  </svg>
+                ) : (
+                  <svg className="w-4 h-4 text-[var(--text-muted)] group-hover:text-[var(--text-primary)] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+                  </svg>
+                )}
+              </div>
+              <span>{isSoundEnabled ? "Sound ON" : "Sound OFF"}</span>
+            </button>
+          </div>
         </div>
 
         {/* Minimal Supporting Wordmark (Understated, behind & below the chip focus) */}

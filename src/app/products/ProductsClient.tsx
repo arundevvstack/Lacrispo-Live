@@ -6,21 +6,54 @@ import Image from "next/image";
 import Link from "next/link";
 import { products } from "@/data/products";
 import ProductHoverSequence from "@/components/ProductHoverSequence";
-const getProductTint = (slug: string) => {
-  if (slug.includes("banana") || slug.includes("dal") || slug.includes("tapioca")) {
-    return "var(--tint-yellow)";
+
+/* Brand Identity Background Illustration for Product Blocks */
+function ProductBlockIllustration({ variant = 0 }: { variant: number }) {
+  if (variant === 0) {
+    return (
+      <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full text-[var(--accent-gold)]">
+        <circle cx="200" cy="200" r="180" stroke="currentColor" strokeWidth="1" strokeDasharray="4 6" opacity="0.4" />
+        <circle cx="200" cy="200" r="130" stroke="currentColor" strokeWidth="1.2" opacity="0.5" />
+        <circle cx="200" cy="200" r="75" stroke="currentColor" strokeWidth="1" opacity="0.6" />
+        {[0, 45, 90, 135, 180, 225, 270, 315].map((angle) => (
+          <g key={angle} transform={`rotate(${angle} 200 200)`}>
+            <path d="M200 70 C210 110 225 140 200 165 C175 140 190 110 200 70Z" stroke="currentColor" strokeWidth="1.2" fill="currentColor" fillOpacity="0.05" />
+            <circle cx="200" cy="45" r="2" fill="currentColor" />
+          </g>
+        ))}
+      </svg>
+    );
   }
-  if (slug.includes("garlic") || slug.includes("murukku") || slug.includes("mixture") || slug.includes("andhra")) {
-    return "var(--tint-pink)";
+
+  if (variant === 1) {
+    return (
+      <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full text-[var(--accent-gold)]">
+        <circle cx="200" cy="200" r="180" stroke="currentColor" strokeWidth="1" opacity="0.3" />
+        <circle cx="200" cy="200" r="140" stroke="currentColor" strokeWidth="1.2" strokeDasharray="6 8" opacity="0.5" />
+        <circle cx="200" cy="200" r="90" stroke="currentColor" strokeWidth="1" opacity="0.6" />
+        {[0, 60, 120, 180, 240, 300].map((angle) => (
+          <g key={angle} transform={`rotate(${angle} 200 200)`}>
+            <path d="M200 50 Q240 110 200 145 Q160 110 200 50Z" stroke="currentColor" strokeWidth="1.2" fill="currentColor" fillOpacity="0.05" />
+          </g>
+        ))}
+      </svg>
+    );
   }
-  if (slug.includes("tomato") || slug.includes("chili") || slug.includes("pepper") || slug.includes("chilli")) {
-    return "var(--tint-orange)";
-  }
-  if (slug.includes("jackfruit") || slug.includes("salt") || slug.includes("peanut")) {
-    return "var(--tint-blue)";
-  }
-  return "var(--tint-green)";
-};
+
+  return (
+    <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full text-[var(--accent-gold)]">
+      <circle cx="200" cy="200" r="175" stroke="currentColor" strokeWidth="1.2" opacity="0.4" />
+      <circle cx="200" cy="200" r="120" stroke="currentColor" strokeWidth="1" strokeDasharray="3 5" opacity="0.5" />
+      <circle cx="200" cy="200" r="70" stroke="currentColor" strokeWidth="1.5" opacity="0.6" />
+      {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((angle, i) => (
+        <g key={angle} transform={`rotate(${angle} 200 200)`}>
+          <line x1="200" y1="35" x2="200" y2="55" stroke="currentColor" strokeWidth={i % 2 === 0 ? "1.5" : "0.8"} />
+          <circle cx="200" cy="25" r={i % 2 === 0 ? "2.5" : "1.5"} fill="currentColor" opacity="0.8" />
+        </g>
+      ))}
+    </svg>
+  );
+}
 
 export default function ProductsClient() {
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
@@ -253,14 +286,20 @@ export default function ProductsClient() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {signatureFlavors.map((flavor) => (
+          {signatureFlavors.map((flavor, idx) => (
             <motion.article key={flavor.slug} variants={itemVariants}>
               <Link
                 href={`/products/${flavor.slug}`}
-                className="group relative block p-6 sm:p-7 transition-all duration-500 hover:-translate-y-2 cursor-pointer overflow-hidden"
+                className="group relative block p-6 sm:p-7 transition-all duration-500 hover:-translate-y-2 cursor-pointer overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--surface-card)]"
               >
-                {/* Dynamic Ambient Card Backlight */}
+                {/* Dynamic Ambient Card Backlight & Background Illustration */}
                 <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-48 h-48 bg-[var(--accent-gold)]/10 rounded-full blur-3xl group-hover:opacity-100 opacity-40 transition-opacity duration-500 pointer-events-none" />
+                
+                <div className="absolute inset-0 pointer-events-none opacity-15 group-hover:opacity-35 transition-all duration-500 flex items-center justify-center p-6" aria-hidden="true">
+                  <div className="w-52 h-52 group-hover:scale-105 transition-transform duration-700">
+                    <ProductBlockIllustration variant={idx % 3} />
+                  </div>
+                </div>
 
                 <div 
                   className="w-full rounded-2xl p-3 flex justify-center mb-4 relative z-10 overflow-hidden transition-all duration-500"
@@ -374,10 +413,17 @@ export default function ProductsClient() {
               >
                 <Link
                   href={`/products/${item.slug}`}
-                  className="relative p-5 sm:p-6 flex flex-col items-center text-center transition-all duration-500 hover:-translate-y-1.5 group h-full cursor-pointer overflow-hidden"
+                  className="relative p-5 sm:p-6 flex flex-col items-center text-center transition-all duration-500 hover:-translate-y-1.5 group h-full cursor-pointer overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface-card)]"
                 >
                   {/* Ambient Glow Spotlight Behind Product Image */}
                   <div className="absolute top-16 left-1/2 -translate-x-1/2 w-32 h-32 bg-[var(--accent-gold)]/10 rounded-full blur-2xl group-hover:opacity-100 opacity-30 transition-opacity duration-300 pointer-events-none" />
+
+                  {/* Product Block Brand Illustration */}
+                  <div className="absolute inset-0 pointer-events-none opacity-10 group-hover:opacity-25 transition-all duration-500 flex items-center justify-center p-4" aria-hidden="true">
+                    <div className="w-40 h-40 group-hover:scale-105 transition-transform duration-700">
+                      <ProductBlockIllustration variant={i % 3} />
+                    </div>
+                  </div>
 
                   {/* Snack Sequence Showcase with Soft Tint Stage */}
                   <div 

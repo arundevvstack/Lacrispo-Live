@@ -110,8 +110,6 @@ export default function ProductDetailClient({ product }: { product: Product }) {
           </h1>
 
           <div className="flex items-center gap-4 mb-8">
-            <span className="text-3xl font-medium text-[var(--text-primary)]">{product.price}</span>
-            <div className="h-6 w-px bg-[var(--border)]" />
             <div className="flex items-center gap-1 text-[var(--accent-gold)] text-sm">
               {"★".repeat(Math.floor(product.rating))}
               <span className="text-[var(--text-muted)] ml-2">({product.reviews} reviews)</span>

@@ -147,3 +147,55 @@ body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* ==========================================================================
+   COMMON WEBSITE HEADING DESIGN: DUAL-TONE TYPOGRAPHY TREATMENT
+   Two complementary brand palette colors: Primary text to Artisan Gold / Orange
+   High contrast, responsive, preserved semantics across all routes
+   ========================================================================== */
+h1, h2, h3, h4, .heading-dualtone {
+  background-image: linear-gradient(135deg, var(--text-primary) 0%, var(--text-primary) 45%, var(--accent-gold) 85%, var(--accent-orange) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--text-primary);
+}
+
+[data-theme="light"] h1,
+[data-theme="light"] h2,
+[data-theme="light"] h3,
+[data-theme="light"] h4,
+[data-theme="light"] .heading-dualtone {
+  background-image: linear-gradient(135deg, var(--text-primary) 0%, var(--text-primary) 45%, var(--accent-gold) 85%, var(--accent-orange) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   FEATURED PRODUCTS SECTION: ROTATE-RINGS ANIMATION (180s CLOCKWISE)
+   Continuous, linear CSS animation from 0deg to 360deg
+   Applied directly to dedicated ring element, GPU-accelerated
+   Disabled under prefers-reduced-motion
+   ========================================================================== */
+@keyframes rotate-rings {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.rotate-rings {
+  animation: rotate-rings 180s linear infinite;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rotate-rings {
+    animation: none !important;
+  }
+}

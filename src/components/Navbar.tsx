@@ -67,7 +67,7 @@ export default function Navbar() {
     <>
       {/* Minimalist Transparent Header */}
       <header
-        className={`fixed top-0 left-0 right-0 z-[60] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] py-6 px-6 sm:px-12 lg:px-24 xl:px-32 pointer-events-none ${
+        className={`fixed top-0 left-0 right-0 z-[60] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] py-4 sm:py-5 px-6 sm:px-12 lg:px-24 xl:px-32 pointer-events-none ${
           isVisible
             ? "translate-y-0 opacity-100"
             : "-translate-y-full opacity-0"
@@ -75,18 +75,18 @@ export default function Navbar() {
       >
         <div className={`relative w-full mx-auto flex items-center justify-between ${isVisible ? "pointer-events-auto" : "pointer-events-none"}`}>
           
-          {/* Brand Wordmark (La Crispo) */}
+          {/* Brand Wordmark (La Crispo) — Scaled to 4x displayed area */}
           <Link
             href="/"
-            className="group flex items-center gap-3 transition-opacity duration-300 hover:opacity-80"
+            className="group flex items-center gap-3 transition-transform duration-300 hover:scale-105"
             aria-label="La Crispo Home"
           >
-            <div className="relative w-32 h-10 sm:w-40 sm:h-12 flex items-center">
+            <div className="relative w-24 h-20 sm:w-28 sm:h-24 md:w-36 md:h-28 lg:w-40 lg:h-32 flex items-center">
               <Image 
                 src="/logo-crispo-logo.png" 
                 alt="La Crispo" 
                 fill 
-                className="object-contain object-left" 
+                className="object-contain object-left drop-shadow-[0_4px_20px_rgba(0,0,0,0.35)]" 
                 priority 
               />
             </div>
